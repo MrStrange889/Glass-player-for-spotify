@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>Glass Player stage</title>
+    <link rel="stylesheet" href="lyric-style.css" />
+    <link rel="stylesheet" href="stage.css" />
+  </head>
+  <body class="starting">
+    <!-- shown until the first picture is drawn, and when the graphics card can't help -->
+    <div class="plain" id="plain" aria-hidden="true"><i></i><i></i><i></i><img id="plainCover" alt="" /></div>
+    <canvas id="show" aria-hidden="true"></canvas>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+
+    <div class="meta" id="meta">
+      <div class="cover"><img id="cover" alt="" /></div>
+      <div class="words">
+        <div class="title" id="title"></div>
+        <div class="artist" id="artist"></div>
+        <div class="line-row"><span id="now">0:00</span><div class="track"><i id="bar"></i></div><span id="end">0:00</span></div>
+      </div>
+    </div>
+
+    <div class="intro" id="intro" aria-hidden="true"><div class="intro-title" id="introTitle"></div><div class="intro-artist" id="introArtist"></div></div>
+
+    <div class="lyr ly" id="lyr">
+      <div class="line side" id="prev"></div>
+      <div class="now-line" id="cur"></div>
+      <div class="line side" id="next"></div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="deck" id="deck">
+      <div class="scenes" id="scenes" role="group" aria-label="Scene"></div>
+      <div class="buttons">
+        <button id="lyricsBtn" class="wide" title="Lyrics (L)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h9" /></svg><span>Lyrics</span></button>
+        <div class="play">
+          <button id="prevBtn" title="Previous song (left arrow)" aria-label="Previous song"><svg viewBox="0 0 24 24" class="fill"><path d="M6 5h2.4v14H6zM19 5v14L9.4 12z" /></svg></button>
+          <button id="playBtn" class="big" title="Play or pause (space)" aria-label="Play or pause"><svg viewBox="0 0 24 24" class="fill"><path class="p-play" d="M8 4.8v14.4L19.4 12z" /><path class="p-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" /></svg></button>
+          <button id="nextBtn" title="Next song (right arrow)" aria-label="Next song"><svg viewBox="0 0 24 24" class="fill"><path d="M15.6 5H18v14h-2.4zM5 5v14l9.6-7z" /></svg></button>
+        </div>
+        <button id="fxBtn" class="wide" title="Effects (E)"><svg viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.500 15.5 6 18" /></svg><span>Effects</span></button>
+      </div>
+      <div class="hint">H hides everything</div>
+    </div>
+    <button class="exit" id="exitBtn" title="Leave the stage (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg><span>Exit</span></button>
+
+    <script src="catalog.js"></script>
+    <script src="common.js"></script>
+    <script src="fx.js"></script>
+    <script src="stage-scenes.js"></script>
+    <script src="stage.js"></script>
+  </body>
+</html>

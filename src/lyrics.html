@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>Glass Player lyrics</title>
+    <link rel="stylesheet" href="lyric-style.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: transparent;
+        overflow: hidden;
+      }
+      .stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 30px 0;
+        box-sizing: border-box;
+        transition: opacity 0.6s ease;
+        /* anything that reaches the window's edge fades out instead of being cut */
+        -webkit-mask-image: linear-gradient(transparent, #000 22px, #000 calc(100% - 22px), transparent);
+        mask-image: linear-gradient(transparent, #000 22px, #000 calc(100% - 22px), transparent);
+      }
+      .stage.hidden {
+        opacity: 0;
+      }
+      .stage.middle {
+        justify-content: center;
+      }
+      .stage.top {
+        justify-content: flex-start;
+      }
+      /* Soft dark shade behind the lines so they read on any wallpaper or window. */
+      .shade {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 1000px;
+        height: 100px;
+        margin-top: -50px;
+        transform: translate(-50%, var(--shade-y, 180px)) scale(var(--shade-w, 1), var(--shade-h, 3));
+        background: radial-gradient(closest-side, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.39) 28%, rgba(0, 0, 0, 0.26) 54%, rgba(0, 0, 0, 0.09) 79%, transparent);
+        transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s;
+      }
+      .fx-outline .shade,
+      .fx-box .shade,
+      .fx-plain .shade {
+        display: none;
+      }
+      #cur {
+        flex: none;
+        width: 100%;
+        margin: 6px 0;
+      }
+      .line {
+        flex: none;
+        position: relative;
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        /* room for the glow, so it isn't cut off in a box */
+        padding: 0.9em 1.2em;
+        margin: -0.8em 0;
+        box-sizing: border-box;
+        min-height: calc(1.15em + 1.8em);
+      }
+      .fx-box .line {
+        min-height: 0;
+      }
+      .prev {
+        opacity: 0.72;
+      }
+      .next {
+        opacity: 0.85;
+      }
+      .prev.move {
+        animation: prev 0.5s ease-out;
+      }
+      .next.move {
+        animation: next 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      @keyframes prev {
+        0%,
+        35% {
+          opacity: 0;
+        }
+      }
+      @keyframes next {
+        from {
+          transform: translateY(0.7em);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage ly hidden" id="stage">
+      <div class="shade" id="shade"></div>
+      <div class="line prev" id="prev"></div>
+      <div id="cur"></div>
+      <div class="line next" id="next"></div>
+    </div>
+    <script src="catalog.js"></script>
+    <script src="common.js"></script>
+    <script src="lyrics.js"></script>
+  </body>
+</html>
