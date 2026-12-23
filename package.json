@@ -1,0 +1,18 @@
+{
+  "name": "glass-player-normal-spotify",
+  "version": "1.0.0",
+  "description": "A translucent desktop companion for Spotify, connected through Windows media controls (no Spicetify).",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^45.8.1",
+    "koffi": "^3.5.1"
+  },
+  "allowScripts": {
+    "electron@45.8.1": true,
+    "koffi@3.5.1": true
+  }
+}
