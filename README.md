@@ -69,3 +69,8 @@ These were removed: the artist's other albums, the like button, and changing lyr
 ---
 
 This is a fan project. It isn't made or endorsed by Spotify.
+
+## Credits
+
+- Original idea and first version: [@Dev-Devloper-Ctrl](https://github.com/Dev-Devloper-Ctrl)
+- Version for normal Spotify: [@MrStrange889](https://github.com/MrStrange889)
