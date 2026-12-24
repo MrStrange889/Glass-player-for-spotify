@@ -1,3 +1,38 @@
+# Glass Player for Spotify
+
+A see-through player for Spotify on Windows, with lyrics on your desktop, effects that move to the music, and a full-screen show.
+
+## There are two versions. Pick one:
+
+| | **Glass Player** | **Glass Player Merged** |
+|---|---|---|
+| | ![Glass Player](docs/player.jpg) | ![Glass Player Merged](Glass%20Player%20Merged/docs/player.jpg) |
+| **Best if you** | want the simple one | want more to play with, or use Spicetify |
+| **Works with** | Ordinary Spotify | Ordinary Spotify, and Spicetify if you have it |
+| **Effects** | 15 | 22, with a slider for almost every one |
+| **Lyrics on your desktop** | Yes | Yes, and you can drag and resize them |
+| **Your library, song search, full-screen show** | Yes | Yes |
+| **Shortcuts that work in any app** | No | Yes, and you can change them |
+| **Like button, artist albums, Spotify's own lyrics** | No | Yes, with Spicetify |
+| **Made by** | [@MrStrange889](https://github.com/MrStrange889) | [@Dev-Devloper-Ctrl](https://github.com/Dev-Devloper-Ctrl) and [@MrStrange889](https://github.com/MrStrange889) |
+| **Download** | **[⬇ Download Glass Player](https://github.com/MrStrange889/Glass-player-for-spotify/releases/download/v1.0/Glass-Player-Windows.zip)** | **[⬇ Download Glass Player Merged](https://github.com/MrStrange889/Glass-player-for-spotify/releases/download/merged-v2.0/Glass-Player-Merged-Windows.zip)** |
+| **Read more** | [Further down this page](#glass-player-normal-spotify) | [Its own page](Glass%20Player%20Merged/README.md) and [what's new](Glass%20Player%20Merged/CHANGES.md) |
+
+**Not sure?** Both work with ordinary Spotify, and you can try one and switch later. Just don't run both at the same time, or you'll see everything twice.
+
+### How to install (the same for both)
+
+1. Click one of the downloads above. It's a ZIP file of about 150 MB.
+2. Right-click the ZIP and choose **Extract All**. It won't run from inside the ZIP.
+3. Open the folder that comes out and double-click **Glass Player.vbs**.
+4. Play something in the Spotify desktop app.
+
+You don't need to install anything else. Windows may warn you that the publisher is unknown, because neither version is signed.
+
+> Please don't use the green **Code** button to download. That gives you both versions as source code, which needs extra steps before it runs.
+
+---
+
 # Glass Player (normal Spotify)
 
 A copy of Glass Player that works with ordinary Spotify, including the Microsoft Store version. No Spicetify and no login: it uses Windows' own media controls, the same ones your keyboard's media keys use.
