@@ -1,4 +1,4 @@
-# Glass Player
+# Glass Player Merged
 
 A see-through player for Spotify on Windows, with lyrics on your desktop, light effects that move to the music, and a full-screen show. It works with ordinary Spotify: no extra login and nothing to change in Spotify itself. If you use [Spicetify](https://spicetify.app), an optional extension adds a few extras.
 
@@ -12,7 +12,7 @@ A see-through player for Spotify on Windows, with lyrics on your desktop, light 
 |---|---|---|
 | ![The full-screen show](docs/stage.jpg) | ![Lyrics over the desktop](docs/lyrics.jpg) | ![The small player](docs/mini.jpg) |
 
-This version brings two versions of Glass Player together. The other files in this repository are MrStrange889's own version for ordinary Spotify, and it works by itself. Pick whichever you like, but run one at a time. See [what's new](CHANGES.md) for everything that was added and fixed.
+This is **Glass Player Merged**, which brings two versions of Glass Player together. There's also a simpler one, MrStrange889's **Glass Player** for ordinary Spotify. [Compare the two and pick one](https://github.com/MrStrange889/Glass-player-for-spotify#readme). Run one at a time. See [what's new](CHANGES.md) for everything that was added and fixed.
 
 ## What it does
 
@@ -52,23 +52,14 @@ This version brings two versions of Glass Player together. The other files in th
 
 ## Install
 
-You need Windows 10 or 11 (64-bit), the Spotify desktop app, and [Node.js](https://nodejs.org) 22.12 or newer. The version Node.js recommends on its site is fine.
+You need Windows 10 or 11 (64-bit) and the Spotify desktop app. Nothing else.
 
-1. **Get the files.** On the main page of this repository, choose **Code**, then **Download ZIP**. Right-click the ZIP and choose **Extract All**.
-2. **Open this folder.** In what you extracted, open the folder called **Glass Player Merged**. You're in the right one if you see `install-extension.ps1`. The files outside that folder are the other version.
-3. **Open a command window there.** Click the address bar at the top of the folder window, type `cmd` and press Enter.
-4. **Install the parts it needs.** Type this and press Enter:
-   ```
-   npm install
-   ```
-5. **Start it for the first time:**
-   ```
-   npm start
-   ```
-   The first start downloads Electron, the program it runs on, so it can take a while.
-6. Play something in Spotify. Glass Player connects by itself.
+1. **[⬇ Download Glass Player Merged](https://github.com/MrStrange889/Glass-player-for-spotify/releases/download/merged-v2.0/Glass-Player-Merged-Windows.zip)**. It's a ZIP file of about 150 MB.
+2. Right-click the ZIP and choose **Extract All**. It won't run from inside the ZIP.
+3. Open the **Glass Player Merged** folder that comes out and double-click **Glass Player.vbs**.
+4. Play something in Spotify. Glass Player connects by itself.
 
-**From then on, double-click `Glass Player.vbs`.** It doesn't need the command window. This only works after step 5 has been done once. Windows may ask if you're sure, because the file came from the internet.
+Windows may ask if you're sure, or warn that the publisher is unknown, because the app came from the internet and isn't signed.
 
 - **To quit:** right-click the icon by the clock and choose **Quit Glass Player**. The X on the player only hides it.
 - **To start it with your PC:** open Settings (the button with two sliders) and turn on **Start with Windows**.
@@ -96,7 +87,7 @@ Buttons for things you don't have stay hidden. If the extension goes away, for e
 ### Adding the extension
 
 1. Install Spicetify from [its own site](https://spicetify.app) and check that it works.
-2. Open a command window in this folder (step 3 above), type this and press Enter:
+2. Open a command window in this folder: click the address bar at the top of the folder window, type `cmd` and press Enter. Then type this and press Enter:
    ```
    powershell -ExecutionPolicy Bypass -File install-extension.ps1
    ```
@@ -197,6 +188,15 @@ You don't need this part to use it.
 - `src/catalog.js` lists every effect, colour, vibe and lyric style. `src/fx.js` draws the effects on the graphics card, and `src/glow.js` listens to the sound.
 - `src/look.js` is the Look studio, `src/stage.js` and `src/stage-scenes.js` are the full-screen show, and `src/library.js` is your library.
 - `src/web.js` is the only way out to the internet, with the list of allowed places.
+
+## Run it from the source
+
+Only for people who want to change the code. You need [Node.js](https://nodejs.org) 22.12 or newer. In this folder, run:
+```
+npm install
+npm start
+```
+The first start downloads Electron, the program it runs on, so it can take a while. After that, `Glass Player.vbs` works too.
 
 ## Credits
 
