@@ -1,0 +1,36 @@
+# Put there by "npm install"
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Personal data. Glass Player keeps this in %APPDATA%\glass-player-duo, not here. These lines are a
+# safety net for when it was started with --user-data-dir pointing at this folder.
+/user-data/
+/settings.json
+/settings.json.new
+/songs.json
+/songs.json.new
+/covers/
+
+# What Electron itself writes next to that data
+/*Cache/
+/Code Cache/
+/blob_storage/
+/Crashpad/
+/DIPS*
+/Extension State/
+/Local State
+/Local Storage/
+/Network/
+/Preferences
+/Session Storage/
+/Shared Dictionary/
+/lockfile
+/DevToolsActivePort
+/declarative_performance_observer.db*
+
+# Windows
+Thumbs.db
+desktop.ini

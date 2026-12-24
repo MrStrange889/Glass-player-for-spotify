@@ -1,0 +1,31 @@
+{
+  "name": "glass-player-duo",
+  "productName": "Glass Player",
+  "version": "2.0.0",
+  "description": "A glass player, desktop lyrics and music effects for Spotify on Windows. Works with ordinary Spotify, and does more with Spicetify.",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "contributors": [
+    {
+      "name": "Dev-Devloper-Ctrl",
+      "url": "https://github.com/Dev-Devloper-Ctrl"
+    },
+    {
+      "name": "MrStrange889",
+      "url": "https://github.com/MrStrange889"
+    }
+  ],
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^45.8.1",
+    "koffi": "^3.5.1",
+    "ws": "^8.23.3"
+  },
+  "allowScripts": {
+    "electron@45.8.1": true,
+    "koffi@3.5.1": true
+  }
+}
