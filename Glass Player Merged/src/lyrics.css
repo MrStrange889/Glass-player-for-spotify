@@ -1,0 +1,222 @@
+/* The desktop lyrics window. How the lines themselves look is in lyric-style.css. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 30px 0;
+  box-sizing: border-box;
+  transition: opacity 0.6s ease;
+  /* anything that reaches the window's edge fades out instead of being cut */
+  -webkit-mask-image: linear-gradient(transparent, #000 22px, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(transparent, #000 22px, #000 calc(100% - 22px), transparent);
+}
+.stage.hidden {
+  opacity: 0;
+}
+.stage.middle {
+  justify-content: center;
+}
+.stage.top {
+  justify-content: flex-start;
+}
+/* dragged towards a side of the screen: the words line up with that side */
+.stage.left .lyl {
+  margin-left: calc(var(--ly-size, 46px) * 0.708); /* where the smaller lines begin */
+  max-width: min(94%, calc(100% - var(--ly-size, 46px) * 1.42));
+  text-align: left;
+}
+.stage.right .lyl {
+  margin-right: calc(var(--ly-size, 46px) * 0.708); /* where the smaller lines begin */
+  max-width: min(94%, calc(100% - var(--ly-size, 46px) * 1.42));
+  text-align: right;
+}
+.stage.left .line {
+  align-self: flex-start;
+  text-align: left;
+}
+.stage.right .line {
+  align-self: flex-end;
+  text-align: right;
+}
+/* Soft dark shade behind the lines so they read on any wallpaper or window. */
+.shade {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1000px;
+  height: 100px;
+  margin-top: -50px;
+  transform: translate(-50%, var(--shade-y, 180px)) scale(var(--shade-w, 1), var(--shade-h, 3));
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.39) 28%, rgba(0, 0, 0, 0.26) 54%, rgba(0, 0, 0, 0.09) 79%, transparent);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s;
+}
+.fx-outline .shade,
+.fx-box .shade,
+.fx-plain .shade {
+  display: none;
+}
+#cur {
+  flex: none;
+  width: 100%;
+  margin: 6px 0;
+}
+.line {
+  flex: none;
+  position: relative;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* room for the glow, so it isn't cut off in a box */
+  padding: 0.9em 1.2em;
+  margin: -0.8em 0;
+  box-sizing: border-box;
+  min-height: calc(1.15em + 1.8em);
+}
+.fx-box .line {
+  min-height: 0;
+}
+.prev {
+  opacity: 0.72;
+}
+.next {
+  opacity: 0.85;
+}
+.prev.move {
+  animation: prev 0.5s ease-out;
+}
+.next.move {
+  animation: next 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes prev {
+  0%,
+  35% {
+    opacity: 0;
+  }
+}
+@keyframes next {
+  from {
+    transform: translateY(0.7em);
+    opacity: 0;
+  }
+}
+
+/* ---------- moving them by hand ---------- */
+.edit {
+  position: absolute;
+  inset: 3px;
+  z-index: 1;
+  display: none;
+  border: 2px dashed color-mix(in srgb, var(--ly-glow) 80%, #fff);
+  border-radius: 22px;
+  background: rgba(12, 10, 20, 0.45);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+}
+.editing .edit {
+  display: block;
+}
+.editing .stage {
+  z-index: 2; /* keeps the words bright while you place them */
+  pointer-events: none;
+}
+/* in the middle of the screen */
+.edit.snapped::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ly-glow);
+  box-shadow: 0 0 10px var(--ly-glow);
+}
+.edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  cursor: ew-resize;
+}
+.edge::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: calc(50% - 32px);
+  width: 8px;
+  height: 64px;
+  border-radius: 8px;
+  background: #fff;
+}
+.edge:hover::before {
+  background: var(--ly-glow);
+}
+.edge.l {
+  left: -4px;
+}
+.edge.r {
+  right: -4px;
+}
+.tools {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 16px;
+  border-radius: 99px;
+  background: #1b1527;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: default;
+}
+.tools span {
+  margin-right: 6px;
+}
+.tools button {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 99px;
+  font: inherit;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+}
+.tools button:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+.tools .done {
+  color: #14101e;
+  background: #fff;
+  font-weight: 650;
+}
+.tools .done:hover {
+  background: color-mix(in srgb, var(--ly-glow) 25%, #fff);
+}
+@media (max-width: 560px) {
+  .tools span {
+    display: none;
+  }
+  .tools {
+    padding-left: 6px;
+  }
+}

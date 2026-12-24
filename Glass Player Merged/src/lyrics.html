@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+    <title>Glass Player lyrics</title>
+    <link rel="stylesheet" href="lyric-style.css" />
+    <link rel="stylesheet" href="lyrics.css" />
+  </head>
+  <body>
+    <div class="stage ly hidden" id="stage">
+      <div class="shade" id="shade"></div>
+      <div class="line prev" id="prev"></div>
+      <div id="cur"></div>
+      <div class="line next" id="next"></div>
+    </div>
+    <div class="edit ly" id="edit">
+      <div class="edge l" data-kind="left" title="Drag to change the width"></div>
+      <div class="edge r" data-kind="right" title="Drag to change the width"></div>
+      <div class="tools" id="tools">
+        <span>Drag to move, scroll to resize</span>
+        <button id="smaller" title="Smaller" aria-label="Smaller">A&minus;</button>
+        <button id="bigger" title="Bigger" aria-label="Bigger">A+</button>
+        <button id="resetBox">Reset</button>
+        <button class="done" id="doneBox">Done</button>
+      </div>
+    </div>
+    <script src="catalog.js"></script>
+    <script src="common.js"></script>
+    <script src="lyrics.js"></script>
+  </body>
+</html>

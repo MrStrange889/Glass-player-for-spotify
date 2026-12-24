@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+    <title>Glass Player</title>
+    <link rel="stylesheet" href="player.css" />
+    <link rel="stylesheet" href="lyric-style.css" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body class="one-monitor">
+    <div class="app" id="app">
+      <div class="ambient" id="ambient"><canvas class="drift" width="16" height="16"></canvas><canvas class="drift" width="16" height="16"></canvas></div>
+
+      <header class="titlebar">
+        <div class="brand" id="brand" title="Double-click for the small player"><span class="brand-dot" id="brandDot"></span><span class="brand-name">Glass Player</span></div>
+        <div class="tb-actions">
+          <button class="tb look-btn" id="lookBtn" title="Your look" aria-label="Your look">
+            <svg viewBox="0 0 24 24"><path d="M11 4.5l1.7 4.8 4.8 1.7-4.8 1.7L11 17.5l-1.7-4.8L4.5 11l4.8-1.7zM18.5 15.5v5M16 18h5" /></svg>
+          </button>
+          <button class="tb" id="stageBtn" title="Full-screen show" aria-label="Full-screen show">
+            <svg viewBox="0 0 24 24"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15M10 9l5 3-5 3z" /></svg>
+          </button>
+          <button class="tb" id="libraryBtn" title="Your library (L)" aria-label="Your library">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></svg>
+          </button>
+          <button class="tb" id="lyricsBtn" title="Desktop lyrics">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13" /></svg>
+          </button>
+          <button class="tb" id="glowBtn" title="Desktop effects">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><rect x="7.5" y="7.5" width="9" height="9" rx="2" /></svg>
+          </button>
+          <button class="tb" id="monitorBtn" title="Move to the other monitor" aria-label="Move to the other monitor">
+            <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="12" height="9.5" rx="1.8" /><path d="M8.5 14.5V18M5.5 18h6M17 9.8h5M19.5 7.2l2.6 2.6-2.6 2.6" /></svg>
+          </button>
+          <button class="tb" id="pinBtn" title="Keep player on top">
+            <svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7" /></svg>
+          </button>
+          <button class="tb" id="settingsBtn" title="Settings and shortcuts" aria-label="Settings and shortcuts">
+            <svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9" /><circle cx="15.5" cy="7" r="2.5" /><circle cx="8.5" cy="17" r="2.5" /></svg>
+          </button>
+          <button class="tb" id="miniBtn" title="Small player" aria-label="Small player">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5" /><rect x="11" y="12" width="6.5" height="4" rx="1" class="solid" /></svg>
+          </button>
+          <button class="tb" id="minBtn" title="Minimise">
+            <svg viewBox="0 0 24 24"><path d="M6 12h12" /></svg>
+          </button>
+          <button class="tb close" id="closeBtn" title="Hide to tray">
+            <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="flow" id="flow" aria-label="Songs: drag, scroll or use the arrow keys to change song"></section>
+      <section class="flow albums" id="albums" aria-label="Albums by this artist: scroll or use the arrow keys, click the front one to play it"></section>
+      <div class="under-flow">
+        <button class="tb albums-btn" id="albumsBtn" title="More by this artist" aria-label="Show the artist's albums">
+          <svg viewBox="0 0 24 24"><rect x="8" y="6" width="8" height="12" rx="1.5" /><path d="M5 8v8M2.5 9.5v5M19 8v8M21.5 9.5v5" /></svg>
+        </button>
+        <div class="flow-caption" id="flowCaption">&nbsp;</div>
+        <div class="flow-caption" id="albumCaption"></div>
+        <button class="tb vinyl-btn" id="vinylBtn" title="Record" aria-label="Show the record">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="2.6" /><path d="M6.8 12A5.2 5.2 0 0 1 12 6.8" /></svg>
+        </button>
+      </div>
+
+      <section class="meta">
+        <div class="title" id="title">Nothing playing</div>
+        <div class="artist" id="artist">Play something in Spotify</div>
+        <button class="tb like" id="likeBtn" title="Like" aria-label="Like this song" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
+        </button>
+      </section>
+
+      <section class="progress">
+        <span class="time" id="cur">0:00</span>
+        <div class="bar" id="bar">
+          <canvas id="wave"></canvas>
+          <div class="bar-knob" id="knob"></div>
+          <div class="bar-tip" id="barTip"></div>
+        </div>
+        <span class="time" id="dur">0:00</span>
+      </section>
+
+      <section class="controls">
+        <button class="ctl small" id="shuffleBtn" title="Shuffle">
+          <svg viewBox="0 0 24 24"><path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.6 0 2.8-1.6 3.9-3.6M14 9.6C15 8 16 7 17 7h3M18 4l2.5 3L18 10M18 14l2.5 3L18 20" /></svg>
+        </button>
+        <button class="ctl" id="prevBtn" title="Previous">
+          <svg viewBox="0 0 24 24" class="fill"><path d="M7 5h2v14H7zM20 5v14L10 12z" /></svg>
+        </button>
+        <button class="ctl play" id="playBtn" title="Play / pause"><span class="play-glow" id="playGlow"></span>
+          <svg viewBox="0 0 24 24" class="fill play-icon"><path class="half-a" /><path class="half-b" /></svg>
+        </button>
+        <button class="ctl" id="nextBtn" title="Next">
+          <svg viewBox="0 0 24 24" class="fill"><path d="M15 5h2v14h-2zM4 5v14l10-7z" /></svg>
+        </button>
+        <button class="ctl small" id="repeatBtn" title="Repeat">
+          <svg viewBox="0 0 24 24"><path d="M5 11V9a3 3 0 0 1 3-3h11M16 3l3 3-3 3M19 13v2a3 3 0 0 1-3 3H5M8 21l-3-3 3-3" /><path id="repeatOne" d="M11 11l1.3-1v4.5" /></svg>
+        </button>
+      </section>
+
+      <section class="volume">
+        <button class="tb mute" id="muteBtn" title="Mute">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="cross" d="M15.5 9.5l5 5M20.5 9.5l-5 5" /></svg>
+        </button>
+        <input id="volume" type="range" min="0" max="100" value="100" aria-label="Spotify volume" />
+        <span class="time" id="volumeText">100</span>
+        <button class="tb" id="sleepBtn" title="Sleep timer"><svg viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z" /></svg></button>
+        <div class="menu" id="sleepMenu">
+          <div class="menu-title">Pause the music</div>
+          <button data-sleep="song">After this song</button>
+          <button data-sleep="15">In 15 minutes</button>
+          <button data-sleep="30">In 30 minutes</button>
+          <button data-sleep="60">In 1 hour</button>
+          <button data-sleep="0" id="sleepOff">Turn off timer</button>
+        </div>
+      </section>
+
+      <section class="search" id="search">
+        <div class="results" id="results" role="listbox" aria-label="Search results"></div>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" class="lens"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+          <input id="searchText" type="text" placeholder="Search a song and play it" maxlength="120" autocomplete="off" spellcheck="false" aria-label="Search a song and play it" />
+          <kbd id="searchKey">/</kbd>
+          <button class="tb" id="searchClear" title="Clear" aria-label="Clear"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </label>
+      </section>
+
+      <section class="mini-view" id="mini" aria-label="Small player">
+        <canvas id="miniWave"></canvas>
+        <button class="mini-art" id="miniArt" title="Play / pause" aria-label="Play or pause"><img id="miniImg" alt="" draggable="false" /></button>
+        <div class="mini-main">
+          <div class="mini-title" id="miniTitle"></div>
+          <div class="mini-line"><div class="mini-artist" id="miniArtist"></div><span class="time" id="miniTime"></span></div>
+          <div class="mini-controls" id="miniControls">
+            <button class="ctl" id="miniPrev" title="Previous" aria-label="Previous"><svg viewBox="0 0 24 24" class="fill"><path d="M7 5h2v14H7zM20 5v14L10 12z" /></svg></button>
+            <button class="ctl play" id="miniPlay" title="Play / pause" aria-label="Play or pause"><svg viewBox="0 0 24 24" class="fill play-icon"><path class="half-a" /><path class="half-b" /></svg></button>
+            <button class="ctl" id="miniNext" title="Next" aria-label="Next"><svg viewBox="0 0 24 24" class="fill"><path d="M15 5h2v14h-2zM4 5v14l10-7z" /></svg></button>
+            <button class="tb like" id="miniLike" title="Like" aria-label="Like this song" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg></button>
+            <div class="mini-volume" id="miniVolumeBox">
+              <button class="tb mute" id="miniMute" title="Mute" aria-label="Mute">
+                <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="cross" d="M15.5 9.5l5 5M20.5 9.5l-5 5" /></svg>
+              </button>
+              <input id="miniVolume" type="range" min="0" max="100" value="100" aria-label="Spotify volume" />
+            </div>
+          </div>
+        </div>
+        <div class="mini-window">
+          <button class="tb close" id="miniHide" title="Hide to tray" aria-label="Hide to tray"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+          <button class="tb" id="miniBack" title="Full size" aria-label="Back to full size"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg></button>
+        </div>
+        <div class="mini-bar" id="miniBar"><i id="miniFill"></i></div>
+      </section>
+
+      <!-- built by look.js -->
+      <section class="sheet look" id="look" aria-label="Look studio">
+      </section>
+
+      <!-- built by settings-view.js -->
+      <section class="sheet look settings" id="settings" aria-label="Settings">
+      </section>
+
+      <section class="sheet library" id="library" aria-label="Playlists">
+        <div class="lib-list" id="libList">
+          <div class="lib-head">
+            <button class="tb" id="libClose" title="Back to the player (Esc)" aria-label="Back to the player"><svg viewBox="0 0 24 24"><path d="M5.5 9.5L12 16l6.5-6.5" /></svg></button>
+            <div class="lib-title">Your library</div>
+            <div class="tabs" id="tabs" role="tablist">
+              <button data-tab="All" role="tab">All</button>
+              <button data-tab="Playlists" role="tab">Playlists</button>
+              <button data-tab="Artists" role="tab">Artists</button>
+            </div>
+          </div>
+          <label class="search-box find">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+            <input id="find" type="text" placeholder="Search your library" autocomplete="off" spellcheck="false" aria-label="Find a playlist, artist or song" />
+            <button class="tb" id="findClear" title="Clear" aria-label="Clear"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+          </label>
+          <div class="tiles" id="tiles"></div>
+          <div class="library-empty" id="libraryEmpty"><span id="emptyText"></span><button class="pill" id="emptyAgain" hidden>Try again</button></div>
+          <label class="search-box" id="linkBox">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+            <input id="link" type="text" placeholder="Paste a Spotify playlist or album link" autocomplete="off" spellcheck="false" aria-label="Paste a Spotify playlist or album link" />
+          </label>
+        </div>
+
+        <div class="lib-songs" id="libSongs">
+          <canvas class="hero-bg" id="heroBg" width="9" height="9"></canvas>
+          <div class="hero">
+            <button class="tb" id="songsBack" title="Back to your library (Esc)" aria-label="Back to your library"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" /></svg></button>
+            <div class="hero-art" id="songsArt"></div>
+            <div class="hero-text">
+              <div class="songs-name" id="songsName"></div>
+              <div class="songs-count" id="songsCount" aria-live="polite"></div>
+              <div class="hero-actions">
+                <button class="go main" id="songsPlay"><svg viewBox="0 0 24 24" class="fill"><path d="M8 5v14l11-7z" /></svg>Play</button>
+                <button class="go" id="songsShuffle" title="Play in a random order"><svg viewBox="0 0 24 24"><path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.6 0 2.8-1.6 3.9-3.6M14 9.6C15 8 16 7 17 7h3M18 4l2.5 3L18 10M18 14l2.5 3L18 20" /></svg>Shuffle</button>
+                <button class="tb" id="songsRefresh" title="Read the list again" aria-label="Read the list again"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4" /></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="song-tools">
+            <label class="search-box find">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+              <input id="findSong" type="text" autocomplete="off" spellcheck="false" aria-label="Find a song in this list" />
+            </label>
+            <button class="tb" id="songsSort" title="Change the order" aria-label="Change the order"><svg viewBox="0 0 24 24"><path d="M4 7h11M4 12h8M4 17h5M17.5 8v10M14.5 15.2l3 3 3-3" /></svg></button>
+            <div class="menu" id="sortMenu"></div>
+          </div>
+          <div class="songs" id="songs" tabindex="-1"></div>
+        </div>
+        <div class="note" id="note" role="status"></div>
+      </section>
+
+      <div class="offline" id="offline">
+        <div class="offline-card">
+          <div class="pulse-ring"></div>
+          <div class="offline-title">Waiting for Spotify</div>
+          <div class="offline-text">Open Spotify and play a song. Glass Player connects by itself.</div>
+        </div>
+      </div>
+      <div class="note toast" id="toast" role="status"></div>
+    </div>
+
+    <script src="catalog.js"></script>
+    <script src="common.js"></script>
+    <script src="pictures.js"></script>
+    <script src="player.js"></script>
+    <script src="deck.js"></script>
+    <script src="albums.js"></script>
+    <script src="halo.js"></script>
+    <script src="search.js"></script>
+    <script src="library.js"></script>
+    <script src="fx.js"></script>
+    <script src="look.js"></script>
+    <script src="settings-view.js"></script>
+    <script src="volume.js"></script>
+    <script src="sleep.js"></script>
+  </body>
+</html>
